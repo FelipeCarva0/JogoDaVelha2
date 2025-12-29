@@ -9,12 +9,12 @@ public static void main(String[] args) {
     Velha jogo = new Velha();
     jogo.preencheQuadro(jogo.getQuadro());
     System.out.println("Jogo da Velha iniciado!");
-    
+    jogo.MostrarQuadroLindo(jogo.quadro);
 
-    while (!jogo.fim) {
+   while (!jogo.fim) {
         System.out.println("Vez do jogador X");
     jogo.marcar('X');
-    jogo.mostrarQuadro(jogo);
+    jogo.MostrarQuadroLindo(jogo.quadro);
     jogo.verificarVitoria(jogo.quadro, 'X');
 
     if(!jogo.fim){
@@ -23,8 +23,8 @@ public static void main(String[] args) {
         jogo.verificarVitoria(jogo.quadro, 'O');
     }
     
+    jogo.MostrarQuadroLindo(jogo.quadro);
 
-    jogo.mostrarQuadro(jogo);
     }
 
     
@@ -38,14 +38,32 @@ public static void main(String[] args) {
         while (marcado == false) {
         String entrada = sc.nextLine();
         String[] partes = entrada.split(" ");
-         linha = Integer.parseInt(partes[0]);
-         coluna = Integer.parseInt(partes[1]);
-            if(quadro[linha][coluna]!= '-'){
-                System.out.println("Essa posição já foi marcada, tente outra");
+        if (partes.length != 2) {
+           System.out.println("Digite DOIS números: linha e coluna.");
+           continue;
+         }
+         try{
+            linha = Integer.parseInt(partes[0])-1;
+            coluna = Integer.parseInt(partes[1])-1;
+         }catch(NumberFormatException e){
+            System.out.println("Digite apenas números.");
+            continue;
 
+         }
+         
+            if(linha >2 || coluna>2 || linha <0 || coluna <0){
+                System.out.println("Posição não existe, tente outra");
+                MostrarQuadroLindo(quadro);
             }else{
-                marcado =true;
+                if(quadro[linha][coluna]!= ' '){
+                System.out.println("Essa posição já foi marcada, tente outra");
+                MostrarQuadroLindo(quadro);
+
+                }else{
+                    marcado =true;
+                }
             }
+            
             
         }
 
@@ -54,6 +72,7 @@ public static void main(String[] args) {
     }
 
     public void mostrarQuadro(Velha jogo) {
+        //System.out.println("mostrando quadro");
         char [][] quadro = jogo.getQuadro();
         for(int i =0; i< 3; i++){
             for(int j = 0; j<3;j++){
@@ -75,7 +94,7 @@ public static void main(String[] args) {
     public void preencheQuadro(char [][] quadro){
         for(int i =0; i< 3; i++){
             for(int j = 0; j<3;j++){
-                quadro[i][j]= '-';
+                quadro[i][j]= ' ';
             }
             
         }
@@ -121,6 +140,84 @@ public static void main(String[] args) {
                 System.out.println(jogador + " ganhou");
             }
 
+    }
+
+    public void MostrarQuadroLindo(char[][] quadro){
+        int k=0;
+        for(int i =0; i< 3; i++){
+            for(int j=0; j<3; j++){
+                if(j==1){
+                   System.out.print(quadro[0][k++]); 
+                }else{
+                    System.out.print(" "); 
+                }
+            }
+            if(k==3){
+                k=0;
+            }else{
+                System.out.print("|"); 
+            }
+        }
+
+
+        System.out.println("");
+        for(int i =0; i< 2; i++){
+            for(int j=0; j<3; j++){
+                System.out.print("-"); 
+            }
+            System.out.print("|"); 
+        }
+        for(int j=0; j<3; j++){
+                System.out.print("-"); 
+        }
+
+
+        System.out.println("");
+        for(int i =0; i< 3; i++){
+            for(int j=0; j<3; j++){
+                if(j==1){
+                   System.out.print(quadro[1][k++]); 
+                }else{
+                    System.out.print(" "); 
+                }
+            }
+            if(k==3){
+                k=0;
+            }else{
+                System.out.print("|"); 
+            }
+        }
+
+
+        System.out.println("");
+        for(int i =0; i< 2; i++){
+            for(int j=0; j<3; j++){
+                System.out.print("-"); 
+            }
+            System.out.print("|"); 
+        }
+        for(int j=0; j<3; j++){
+                System.out.print("-"); 
+        }
+
+
+        System.out.println("");
+        for(int i =0; i< 3; i++){
+            for(int j=0; j<3; j++){
+                if(j==1){
+                   System.out.print(quadro[2][k++]); 
+                }else{
+                    System.out.print(" "); 
+                }
+            }
+            if(k==3){
+                k=0;
+            }else{
+                System.out.print("|"); 
+            }
+        }
+
+        System.out.println("\n");
     }
 
 
