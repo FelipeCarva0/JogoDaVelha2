@@ -11,9 +11,11 @@ public class Velha {
     public static void main(String[] args) {
        new Velha().start();
     }
+
     public Velha(){
         preencheQuadro(this.quadro);
     }
+
     public Velha(char c){
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
@@ -22,28 +24,59 @@ public class Velha {
         }
     }
 
+    public Velha(boolean numerado) {
+        char numero = '1';
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                quadro[i][j] = numero++;
+            }
+        }
+    }
+
+
+    public void XGanha(){
+        for(int i= 0; i<3; i++){
+            this.quadro[i][i]= 'x';
+            this.quadro[2-i][i] = 'x';
+        }
+        this.quadro[0][1] = ' ';
+        this.quadro[2][1] = ' ';
+    }
+
+    public void OGanha(){
+        for(int i= 0; i<3; i++){
+            for(int j = 0; j<3; j++){
+                this.quadro[i][j] = 'O';
+            }
+        }
+        this.quadro[1][1] = ' ';
+    }
+
     public void start(){
-      
-        System.out.println("Jogo da Velha iniciado!");
+        char ganhador = 'N';
+        System.out.println("---------------------------");
+        System.out.println("| Jogo da Velha iniciado! |");
+        System.out.println("---------------------------");
         this.mostrarQuadroLindo();
 
         while (!this.fim) {
             System.out.println("Vez do jogador X");
             this.marcar('X');
             this.mostrarQuadroLindo();
-            this.verificarVitoria('X');
+            ganhador = this.verificarVitoria('X');
 
             if (!this.fim) {
                 System.out.println("Vez do jogador O");
                 this.marcar('O');
-                this.verificarVitoria('O');
+                ganhador = this.verificarVitoria('O');
             }
 
             this.mostrarQuadroLindo();
         }
+        System.out.print("Jogador " + ganhador + " Venceu!");
     }
 
-    public void marcar(char jogador) {
+    public Posicao marcar(char jogador) {
         boolean marcado = false;
         int linha = 0;
         int coluna = 0;
@@ -79,7 +112,8 @@ public class Velha {
                 }
             }
         }
-        setQuadro(jogador, linha, coluna);
+        this.quadro[linha][coluna] = jogador;
+        return new Posicao(linha, coluna);
     }
 
 
@@ -90,6 +124,9 @@ public class Velha {
     public void setQuadro(char jogador, int posx, int posy) {
         this.quadro[posx][posy] = jogador;
     }
+    public boolean getFim(){
+        return this.fim;
+    }
 
     public void preencheQuadro(char[][] quadro) {
         for (int i = 0; i < 3; i++) {
@@ -99,7 +136,7 @@ public class Velha {
         }
     }
 
-    public void verificarVitoria(char jogador) {
+    public char verificarVitoria(char jogador) {
 
         // verifica linhas
         for (int i = 0; i < 3; i++) {
@@ -107,6 +144,7 @@ public class Velha {
                 this.quadro[i][1] == jogador &&
                 this.quadro[i][2] == jogador) {
                 this.fim = true;
+                return jogador;
             }
         }
 
@@ -116,6 +154,7 @@ public class Velha {
                 this.quadro[1][i] == jogador &&
                 this.quadro[2][i] == jogador) {
                 this.fim = true;
+                return jogador;
             }
         }
 
@@ -124,17 +163,16 @@ public class Velha {
             this.quadro[1][1] == jogador &&
             this.quadro[2][2] == jogador) {
             this.fim = true;
+            return jogador;
         }
 
         if (this.quadro[0][2] == jogador &&
             this.quadro[1][1] == jogador &&
             this.quadro[2][0] == jogador) {
             this.fim = true;
+            return jogador;
         }
-
-        if (this.fim) {
-            System.out.println(jogador + " ganhou");
-        }
+        return 'N';
     }
 
     
@@ -153,3 +191,4 @@ public class Velha {
         System.out.println();
     }
 }
+
