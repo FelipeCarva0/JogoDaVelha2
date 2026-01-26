@@ -73,7 +73,9 @@ public class Velha {
 
             this.mostrarQuadroLindo();
         }
-        System.out.print("Jogador " + ganhador + " Venceu!");
+        System.out.println("Jogador " + ganhador + " Venceu!");
+        this.XGanha();
+        this.mostrarQuadroLindo();
     }
 
     public Posicao marcar(char jogador) {
