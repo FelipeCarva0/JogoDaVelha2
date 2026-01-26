@@ -165,11 +165,22 @@ public class Velha2 {
         }
         System.out.println("Jogando na Quadra: " + (linha+1) + " " + (coluna+1));
         ultimaPosicao = jogo[linha][coluna].marcar(jogador);
-    
 
-
+        if(jogo[linha][coluna].getFim() == true){
+            jogo[linha][coluna].MarcaGanhador(jogador);
+        }
     }
 
-    
+    public boolean verificarVitoria(char jogador) {
+        char c = this.quadra.verificarVitoria(jogador);
+        if(c == 'x' || c =='O'){
+            System.out.println("Jogador " + jogador + " ganhou !!");
+            quadra.mostrarQuadroLindo();
+            fim = true;
+            return true;
+        }else{
+            return false;
+        }
+    }
 
 }

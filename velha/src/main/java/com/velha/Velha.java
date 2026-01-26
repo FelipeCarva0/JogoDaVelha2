@@ -34,23 +34,28 @@ public class Velha {
     }
 
 
-    public void XGanha(){
-        for(int i= 0; i<3; i++){
-            this.quadro[i][i]= 'x';
-            this.quadro[2-i][i] = 'x';
+    public void MarcaGanhador(char ganhador){
+        if(ganhador == 'X'){
+            for(int i= 0; i<3; i++){
+                this.quadro[i][i]= 'x';
+                this.quadro[2-i][i] = 'x';
+            }
+            this.quadro[0][1] = ' ';
+            this.quadro[2][1] = ' ';
+            this.quadro[1][0] = ' ';
+            this.quadro[1][2] = ' ';
         }
-        this.quadro[0][1] = ' ';
-        this.quadro[2][1] = ' ';
-    }
 
-    public void OGanha(){
-        for(int i= 0; i<3; i++){
+        if(ganhador == 'O'){
+            for(int i= 0; i<3; i++){
             for(int j = 0; j<3; j++){
                 this.quadro[i][j] = 'O';
             }
         }
         this.quadro[1][1] = ' ';
+        }
     }
+    
 
     public void start(){
         char ganhador = 'N';
@@ -74,7 +79,8 @@ public class Velha {
             this.mostrarQuadroLindo();
         }
         System.out.println("Jogador " + ganhador + " Venceu!");
-        this.XGanha();
+        this.MarcaGanhador(ganhador);
+
         this.mostrarQuadroLindo();
     }
 
@@ -115,6 +121,7 @@ public class Velha {
             }
         }
         this.quadro[linha][coluna] = jogador;
+        this.VitoriaMarcada(jogador);
         return new Posicao(linha, coluna);
     }
 
@@ -175,6 +182,12 @@ public class Velha {
             return jogador;
         }
         return 'N';
+    }
+
+    public void VitoriaMarcada(char jogador){
+        if(this.verificarVitoria(jogador) != 'N'){
+            this.MarcaGanhador(jogador);
+        }
     }
 
     
